@@ -13,7 +13,7 @@ import TaskPalette from './components/TaskPalette';
 import WorkflowCanvas from './components/WorkflowCanvas';
 import CodePreview from './components/CodePreview';
 import { PredefinedTask } from './types/workflow';
-import { generateCeleryCode } from './utils/codeGenerator';
+import { generateWorkflowData } from './utils/codeGenerator';
 import { predefinedTasks } from './data/predefinedTasks';
 
 const initialNodes: Node[] = [];
@@ -80,10 +80,10 @@ export default function App() {
     [draggedTask, setNodes]
   );
 
-  const generatedCode = generateCeleryCode(nodes, edges);
+  const generatedCode = generateWorkflowData(nodes, edges);
 
   const downloadCode = useCallback(() => {
-    const blob = new Blob([generatedCode], { type: 'text/plain' });
+    const blob = new Blob([JSON.stringify(generatedCode)], { type: 'text/plain' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
@@ -127,7 +127,7 @@ export default function App() {
           </div>
           
           <CodePreview 
-            code={generatedCode} 
+            code={JSON.stringify(generatedCode,null,4)} 
             onDownload={downloadCode}
           />
         </ReactFlowProvider>
